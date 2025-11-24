@@ -1,0 +1,17 @@
+services:
+  # Serviço do Banco de Dados PostgreSQL
+  postgres_db:
+    image: postgres
+    container_name: event_db
+    environment:
+      POSTGRES_USER: ${DATA_USER}
+      POSTGRES_PASSWORD: ${DATA_PASSWORD}
+      POSTGRES_DB: ${DATA_NAME}
+    ports:
+      - "5439:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:
