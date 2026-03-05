@@ -1,13 +1,9 @@
 package com.developer.EventClean.core.entities.Event;
+import com.developer.EventClean.core.enums.TypeEvent;
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Id;
 import java.time.LocalDate;
 
-@Entity
-@Table
 public class Event {
-   @Id
-   @GeneratedValue(strategy = GenerationType.IDENTITY)
    private Integer id;
    private String titulo;
 
@@ -17,8 +13,6 @@ public class Event {
 
    private Integer capacidade;
    private String local;
-   @Enumerated(EnumType.STRING)
-   @Column(name = "tipo")
    private TypeEvent tipo;
 
     public Event(Integer id, String titulo, String descricao, LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local) {
