@@ -1,7 +1,9 @@
 package com.developer.EventClean.core.usercases;
-import com.developer.EventClean.core.entities.Event.Event;
+import com.developer.EventClean.core.dto.EventResponse;
+
+import java.util.List;
 
 
 public interface buscarEventoCase {
-    public Event execute();
+    public List<EventResponse> execute();
 }

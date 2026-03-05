@@ -1,17 +1,20 @@
 package com.developer.EventClean.infrastructure.gateway;
 import com.developer.EventClean.core.entities.Event.Event;
+import com.developer.EventClean.core.dto.EventResponse;
 import com.developer.EventClean.core.gateway.EventGateway;
 import com.developer.EventClean.infrastructure.mapper.EventEntityMapper;
 import com.developer.EventClean.infrastructure.persistence.EventEntity;
 import com.developer.EventClean.infrastructure.persistence.EventRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
-public class EventRepositoryGateway implements EventGateway {
+public class EventImplementGateway implements EventGateway {
 
     private final EventRepository eventRepository;
 
-    public EventRepositoryGateway(EventRepository eventRepository) {
+    public EventImplementGateway(EventRepository eventRepository) {
         this.eventRepository = eventRepository;
     }
 
@@ -19,5 +22,13 @@ public class EventRepositoryGateway implements EventGateway {
     public Event criarEvent(Event event) {
        EventEntity entity = eventRepository.save(EventEntityMapper.toEventEntity(event));
        return EventEntityMapper.toEvent(entity);
+    }
+
+    @Override
+    public List<EventResponse> listarEvent() {
+
+        List<EventEntity> eventos = eventRepository.findAll();
+
+        return eventos.stream().map(x -> EventEntityMapper.EventEntitytoDto(x)).toList();
     }
 }

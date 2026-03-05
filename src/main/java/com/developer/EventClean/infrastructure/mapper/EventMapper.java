@@ -15,6 +15,7 @@ public class EventMapper {
         event.setDateFim(dto.dateFim());
         event.setDescricao(dto.descricao());
         event.setLocal(dto.local());
+        event.setTipo(dto.tipo());
 
         return event;
     }
@@ -26,7 +27,8 @@ public class EventMapper {
                 event.getDataInicio(),
                 event.getDateFim(),
                 event.getCapacidade(),
-                event.getLocal()
+                event.getLocal(),
+                event.getTipo()
         );
     }
 }

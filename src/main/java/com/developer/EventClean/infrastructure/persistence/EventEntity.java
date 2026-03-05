@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table
+@Table(name = "event") 
 public class EventEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,12 +17,13 @@ public class EventEntity {
     private LocalDate dateFim;
 
     private Integer capacidade;
+    @Column(name = "local_evento")
     private String local;
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo")
     private TypeEvent tipo;
 
-    public EventEntity(Integer id, String titulo, String descricao, LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local) {
+    public EventEntity(Integer id, String titulo, String descricao, LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local, TypeEvent tipo) {
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
@@ -30,6 +31,7 @@ public class EventEntity {
         this.dateFim = dateFim;
         this.capacidade = capacidade;
         this.local = local;
+        this.tipo = tipo;
     }
 
     public EventEntity() {
@@ -85,6 +87,14 @@ public class EventEntity {
 
     public void setLocal(String local) {
         this.local = local;
+    }
+
+    public TypeEvent getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TypeEvent tipo) {
+        this.tipo = tipo;
     }
 }
 

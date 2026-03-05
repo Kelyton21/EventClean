@@ -15,7 +15,7 @@ public class Event {
    private String local;
    private TypeEvent tipo;
 
-    public Event(Integer id, String titulo, String descricao, LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local) {
+    public Event(Integer id, String titulo, String descricao, LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local, TypeEvent tipo) {
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
@@ -23,6 +23,7 @@ public class Event {
         this.dateFim = dateFim;
         this.capacidade = capacidade;
         this.local = local;
+        this.tipo = tipo;
     }
 
     public Event() {
@@ -78,5 +79,16 @@ public class Event {
 
     public void setLocal(String local) {
         this.local = local;
+    }
+
+    public TypeEvent getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TypeEvent tipo) {
+        this.tipo = tipo;
+    }
+
+    public void setTipo(com.developer.EventClean.core.entities.Event.TypeEvent tipo) {
     }
 }
