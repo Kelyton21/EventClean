@@ -2,6 +2,7 @@ package com.developer.EventClean.infrastructure.mapper;
 
 import com.developer.EventClean.core.entities.Event.Event;
 import com.developer.EventClean.core.dto.EventResponse;
+import com.developer.EventClean.infrastructure.dto.EventDTO;
 import com.developer.EventClean.infrastructure.persistence.EventEntity;
 import org.springframework.stereotype.Component;
 
@@ -32,8 +33,8 @@ public class EventEntityMapper {
                 event.getTipo()
         );
     }
-    public static EventResponse EventEntitytoDto (EventEntity event){
-        return new EventResponse(
+    public static EventDTO EventEntitytoDto (EventEntity event){
+        return new EventDTO(
                 event.getId(),
                 event.getTitulo(),
                 event.getDescricao(),

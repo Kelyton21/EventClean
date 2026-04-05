@@ -1,7 +1,7 @@
 package com.developer.EventClean.infrastructure.presentation;
 import com.developer.EventClean.core.usercases.buscarEventoCase;
 import com.developer.EventClean.core.usercases.criarEventoCase;
-import com.developer.EventClean.core.dto.EventResponse;
+import com.developer.EventClean.infrastructure.dto.EventDTO;
 import com.developer.EventClean.infrastructure.dto.EventNotIdDTO;
 import com.developer.EventClean.infrastructure.mapper.EventMapper;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +16,7 @@ public class EventController {
 
     private final buscarEventoCase buscarEvento;
 
-    public EventController(criarEventoCase criarEvento, com.developer.EventClean.core.usercases.buscarEventoCase buscarEventoCase) {
+    public EventController(criarEventoCase criarEvento, buscarEventoCase buscarEventoCase) {
         criarEventoCase = criarEvento;
         this.buscarEvento = buscarEventoCase;
     }
@@ -29,8 +29,10 @@ public class EventController {
     }
 
     @GetMapping
-    public ResponseEntity<List<EventResponse>> listarEvento(){
+    public ResponseEntity<List<EventDTO>> listarEvento(){
 
-        return ResponseEntity.ok(buscarEvento.execute());
+       var events = buscarEvento.execute().stream().map(x -> EventMapper.toDto(x)).toList();
+
+        return ResponseEntity.ok(events);
     }
 }

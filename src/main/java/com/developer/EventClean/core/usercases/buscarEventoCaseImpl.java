@@ -1,5 +1,6 @@
 package com.developer.EventClean.core.usercases;
 import com.developer.EventClean.core.dto.EventResponse;
+import com.developer.EventClean.core.entities.Event.Event;
 import com.developer.EventClean.core.gateway.EventGateway;
 
 import java.util.List;
@@ -13,7 +14,7 @@ public class buscarEventoCaseImpl implements buscarEventoCase{
     }
 
     @Override
-    public List<EventResponse> execute() {
+    public List<Event> execute() {
         return gateway.listarEvent();
     }
 }

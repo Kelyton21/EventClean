@@ -8,5 +8,5 @@ import java.util.List;
 public interface EventGateway {
     public Event criarEvent(Event event);
 
-    public List<EventResponse> listarEvent();
+    public List<Event> listarEvent();
 }
