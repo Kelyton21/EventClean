@@ -11,6 +11,7 @@ public class EventMapper {
         Event event = new Event();
         event.setTitulo(dto.titulo());
         event.setCapacidade(dto.capacidade());
+        event.setIdentificador(dto.identificador());
         event.setDataInicio(dto.dataInicio());
         event.setDateFim(dto.dateFim());
         event.setDescricao(dto.descricao());
@@ -24,6 +25,7 @@ public class EventMapper {
                 event.getId(),
                 event.getTitulo(),
                 event.getDescricao(),
+                event.getIdentificador(),
                 event.getDataInicio(),
                 event.getDateFim(),
                 event.getCapacidade(),

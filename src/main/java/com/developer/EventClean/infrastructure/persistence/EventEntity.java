@@ -22,8 +22,10 @@ public class EventEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo")
     private TypeEvent tipo;
+    private String identificador;
 
-    public EventEntity(Integer id, String titulo, String descricao, LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local, TypeEvent tipo) {
+
+    public EventEntity(Integer id, String titulo, String descricao, String identificador ,LocalDate dataInicio, LocalDate dateFim, Integer capacidade, String local, TypeEvent tipo) {
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
@@ -32,9 +34,18 @@ public class EventEntity {
         this.capacidade = capacidade;
         this.local = local;
         this.tipo = tipo;
+        this.identificador = identificador;
     }
 
     public EventEntity() {
+    }
+
+    public String getIdentificador() {
+        return identificador;
+    }
+
+    public void setIdentificador(String identificador) {
+        this.identificador = identificador;
     }
 
     public Integer getId() {
