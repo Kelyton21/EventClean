@@ -8,5 +8,5 @@ import java.util.Optional;
 @Repository
 public interface EventRepository extends JpaRepository<EventEntity,Integer> {
 
-    Optional<EventEntity> findByIdentificadpr(String identificador);
+    Optional<EventEntity> findByIdentificador(String identificador);
 }

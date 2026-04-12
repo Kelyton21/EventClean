@@ -1,9 +1,6 @@
 package com.developer.EventClean.infrastructure.beans;
 import com.developer.EventClean.core.gateway.EventGateway;
-import com.developer.EventClean.core.usercases.buscarEventoCase;
-import com.developer.EventClean.core.usercases.buscarEventoCaseImpl;
-import com.developer.EventClean.core.usercases.criarEventoCase;
-import com.developer.EventClean.core.usercases.criarEventoCaseImpl;
+import com.developer.EventClean.core.usercases.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -20,4 +17,7 @@ public class BeanConfiguration {
     public buscarEventoCase listarEventCase(EventGateway gateway){
         return new buscarEventoCaseImpl(gateway);
     }
+
+    @Bean
+    public filtroIdentificadorCase buscarEvent(EventGateway gateway){return new filtroIdentificadorCaseImp(gateway);}
 }

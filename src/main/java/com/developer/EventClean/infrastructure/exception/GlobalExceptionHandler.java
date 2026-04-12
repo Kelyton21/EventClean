@@ -8,8 +8,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.PRECONDITION_FAILED) // Retorno do status do erro
-    @ExceptionHandler(EventIdentificandoException.class) // Fala qual o tipo de excecao o spring vai pegar
-    public MessagemError handleEventIdenticadorException(EventIdentificandoException e){
-        return new MessagemError(e.getMessage(),HttpStatus.PRECONDITION_FAILED.name());
+    @ExceptionHandler(DuplicateEventException.class) // Fala qual o tipo de excecao o spring vai pegar
+    public MessageError handleEventIdenticadorException(DuplicateEventException e){
+        return new MessageError(e.getMessage(),HttpStatus.PRECONDITION_FAILED.name());
+    }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(EventNotFoundException.class)
+    public MessageError notFindEventException(EventNotFoundException e){
+        return new MessageError(e.getMessage(),HttpStatus.NOT_FOUND.name());
     }
 }
